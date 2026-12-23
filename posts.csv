@@ -1,0 +1,6 @@
+checked_on,post_id,post,platform,format,url,published_on,length_s,views,impressions,ctr_pct,avg_pct_watched,avg_watch_s,stayed_pct,watch_hours,likes,comments,shares,saves,source
+2026-12-22,v01-yt-long,Why Your AI Forgot What You Told It,YouTube,Long video,https://youtu.be/yriXToRTmEk,2026-12-22,181,0,,,,,,,,,,,Public page count on publish day; can lag
+2026-12-22,v01-yt-short,Is your AI ignoring you?,YouTube,Short,https://youtu.be/mIwUuk5fwiY,2026-12-22,54,28,,,,,,,,,,,Public page count on publish day; can lag
+2026-12-23,v01-yt-long,Why Your AI Forgot What You Told It,YouTube,Long video,https://youtu.be/yriXToRTmEk,2026-12-22,181,31,1500,1.2,37,68,,0.5,2,0,,,"YouTube Studio, since published, read 12:09 GMT; impressions rounded by Studio; likes from public page"
+2026-12-23,v01-yt-short,Is your AI ignoring you?,YouTube,Short,https://youtu.be/mIwUuk5fwiY,2026-12-22,54,37,,,43,,52.5,0.1,0,,,,"YouTube Studio, since published, read 12:09 GMT"
+2026-12-23,v01-ig-reel,Is your AI ignoring you?,Instagram,Reel,https://www.instagram.com/p/DhQlc6EzSeh/,2026-12-22,54,,,,,,,,2,0,0,0,"Instagram Insights, read 12:09 GMT; views and viewers shown as --"

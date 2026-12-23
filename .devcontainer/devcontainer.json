@@ -1,0 +1,8 @@
+{
+  "name": "Demystify This analytics",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "pip install -r requirements.txt",
+  "postAttachCommand": "python app.py",
+  "forwardPorts": [8050],
+  "portsAttributes": { "8050": { "label": "Dashboard", "onAutoForward": "openPreview" } }
+}

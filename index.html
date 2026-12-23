@@ -1,0 +1,158 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.dt{display:grid;gap:var(--cds-gap-xl);font-family:var(--font-anthropic-sans);color:var(--color-fg);font-size:var(--cds-font-size-body)}
+.dt h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 6px}
+.dt h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 4px}
+.dt p{margin:0;max-width:70ch;line-height:1.5}
+.dt .fx{margin-top:8px}
+.dt .mut{color:var(--color-fg-muted)}
+.dt .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md)}
+.dt .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:var(--cds-gap-md)}
+.dt .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.dt .big{display:block;font-family:var(--font-anthropic-serif);font-size:34px;line-height:1.25;font-variant-numeric:tabular-nums}
+.dt .scroll{overflow-x:auto;margin-top:12px}
+.dt table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.dt th,.dt td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.dt th{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.dt th:nth-child(-n+2),.dt td:nth-child(-n+2){text-align:left}
+.dt td:nth-child(2){white-space:normal;min-width:170px}
+.dt td a{color:inherit}
+.dt .bars{display:grid;gap:10px;margin-top:14px;min-height:96px;align-content:start}
+.dt .bl{display:flex;justify-content:space-between;gap:12px;margin-bottom:4px}
+.dt .tr{height:8px;border-radius:4px;background:var(--cds-chart-grid);overflow:hidden}
+.dt .fi{height:100%;border-radius:4px}
+.dt .chart{position:relative;min-height:230px;margin-top:10px}
+.dt .chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.dt .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:6px 10px;font-size:var(--cds-font-size-caption);top:0}
+</style>
+<div class="dt">
+<header>
+<h1 id="title">Demystify This: channel analytics</h1>
+<p>YouTube has <b data-draw="s-views" data-source="summary" data-field="yt_views" data-row="0">—</b> views and Instagram has <b data-draw="s-iglikes" data-source="summary" data-field="ig_likes" data-row="0">—</b> likes so far. Numbers were read on <span data-draw="s-date">—</span>.</p>
+</header>
+<section class="cards">
+<div class="card" id="kpi-views" data-embeddable><span class="mut">YouTube views</span><span class="big" data-draw="k-views" data-source="summary" data-field="yt_views" data-row="0">—</span><span class="mut">All videos, since published</span></div>
+<div class="card" id="kpi-subs" data-embeddable><span class="mut">YouTube subscribers</span><span class="big" data-draw="k-subs" data-source="summary" data-field="yt_subs" data-row="0">—</span><span class="mut">Total</span></div>
+<div class="card" id="kpi-hours" data-embeddable><span class="mut">YouTube watch hours</span><span class="big" data-draw="k-hours" data-source="summary" data-field="yt_hours" data-row="0">—</span><span class="mut">Last 28 days</span></div>
+<div class="card" id="kpi-ig" data-embeddable><span class="mut">Instagram followers</span><span class="big" data-draw="k-ig" data-source="summary" data-field="ig_followers" data-row="0">—</span><span class="mut">Total</span></div>
+</section>
+<section class="card" id="fix-first" data-embeddable>
+<h2 id="fix-title">What to fix first: the newest long video</h2>
+<p>YouTube showed it <b data-draw="f-imp" data-source="summary" data-field="impressions" data-row="0">—</b> times, and <b data-draw="f-ctr" data-source="summary" data-field="ctr_pct" data-row="0">—</b> of those led to a click. Viewers watched <b data-draw="f-pct" data-source="summary" data-field="watched_pct" data-row="0">—</b> of it on average.</p>
+<p class="fx" data-case="few" hidden>It has been shown fewer than 1,000 times, so it's too early to judge.</p>
+<p class="fx" data-case="low" hidden>Few people are clicking, so work on the title and thumbnail first. YouTube says about half of all channels and videos get between 2% and 10%, and new videos vary more, so check again after 7 days.</p>
+<p class="fx" data-case="ok" hidden>Clicks are at or above 2%, so look at the opening and how long people stay.</p>
+</section>
+<section class="card" id="posts" data-embeddable>
+<h2 id="posts-title">Every post, latest numbers</h2>
+<p class="mut">A dash means the platform doesn't show that number, or it wasn't collected.</p>
+<div class="scroll"><table data-source="latest" data-row-key="post_id"><thead><tr>
+<th data-field="format">Type</th><th data-field="post">Post</th><th data-field="views">Views</th><th data-field="avg_pct_watched">Watched on average</th><th data-field="stayed_pct">Stayed to watch</th><th data-field="impressions">Times shown</th><th data-field="ctr_pct">Clicked</th><th data-field="likes">Likes</th><th data-field="comments">Comments</th><th data-field="shares">Shares</th><th data-field="saves">Saves</th></tr></thead><tbody data-draw="rows"></tbody></table></div>
+</section>
+<section class="two">
+<div class="card" id="traffic-long" data-embeddable><h2 id="tl-title">How viewers found the long video</h2><p class="mut">Share of views. YouTube rounds these, so they may not reach 100%.</p><div class="bars" data-draw="t-long" data-source="traffic_latest">—</div></div>
+<div class="card" id="traffic-short" data-embeddable><h2 id="ts-title">How viewers found the Short</h2><p class="mut">Share of views, rounded by YouTube.</p><div class="bars" data-draw="t-short" data-source="traffic_latest">—</div></div>
+</section>
+<section class="two">
+<div class="card" id="growth" data-embeddable><h2 id="g-title">Views at each check</h2><p class="mut">The first check used public counts, which can lag. Instagram joins when it shows views.</p><div class="chart" data-draw="growth" data-source="posts">—</div></div>
+<div class="card" id="goals" data-embeddable><h2 id="goal-title">Distance to the first income gate</h2><p class="mut">YouTube memberships and Super Thanks also need 3 uploads in 90 days. Ads need more.</p><div class="bars" data-draw="goals" data-source="summary">—</div></div>
+</section>
+</div>
+<script>
+const n = (v) => (v === null || v === undefined || v === '' ? null : +v);
+dash.calc('latest', {inputs: ['posts'], title: 'Latest check of each post', description: 'The most recent row for each post.',
+  fn: (posts) => {
+    const num = (v) => (v === null || v === undefined || v === '' ? null : +v);
+    const by = {};
+    for (const p of posts) if (!by[p.post_id] || p.checked_on > by[p.post_id].checked_on) by[p.post_id] = p;
+    return Object.values(by).map((p) => ({...p, ...Object.fromEntries(['views','impressions','ctr_pct','avg_pct_watched','stayed_pct','likes','comments','shares','saves','watch_hours'].map((k) => [k, num(p[k])]))}))
+      .sort((a, b) => (b.published_on > a.published_on ? 1 : b.published_on < a.published_on ? -1 : 0));
+  }});
+dash.calc('traffic_latest', {inputs: ['traffic'], title: 'Latest traffic sources', description: 'Traffic rows of the most recent check for the newest video of each format.',
+  fn: (traffic) => {
+    const last = {};
+    for (const t of traffic) { const k = t.checked_on + '|' + t.post_id; if (!last[t.format] || k > last[t.format]) last[t.format] = k; }
+    return traffic.filter((t) => last[t.format] === t.checked_on + '|' + t.post_id).map((t) => ({...t, share_pct: +t.share_pct}));
+  }});
+dash.calc('summary', {inputs: ['latest', 'channel'], title: 'Headline numbers', description: 'Totals over the latest check of each post, and the latest channel numbers.',
+  fn: (latest, channel) => {
+    const sum = (rows, k) => { const v = rows.map((r) => r[k]).filter((x) => x !== null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) * 10) / 10 : null; };
+    const ch = (p) => channel.filter((c) => c.platform === p).sort((a, b) => (a.checked_on < b.checked_on ? 1 : -1))[0] || {};
+    const num = (v) => (v === null || v === undefined || v === '' ? null : +v);
+    const yt = latest.filter((r) => r.platform === 'YouTube'), ig = latest.filter((r) => r.platform === 'Instagram');
+    const long = yt.filter((r) => r.format === 'Long video'), top = long[0] || {};
+    return [{checked_on: latest.map((r) => r.checked_on).sort().pop() || null, yt_views: sum(yt, 'views'), ig_likes: sum(ig, 'likes'),
+      yt_subs: num(ch('YouTube').followers), yt_hours: num(ch('YouTube').watch_hours_28d), ig_followers: num(ch('Instagram').followers),
+      long_hours: sum(long, 'watch_hours'), impressions: top.impressions ?? null, ctr_pct: top.ctr_pct ?? null, watched_pct: top.avg_pct_watched ?? null}];
+  }});
+const S = () => { const s = dash.data('summary'); return s.status === 'ok' && s.data && s.data[0] ? s.data[0] : null; };
+const fmt = d3.format(',');
+const say = (name, key, suffix) => dash.draw(name, (el) => { const s = S(); el.textContent = s && s[key] !== null ? fmt(s[key]) + (suffix || '') : '—'; });
+say('s-views', 'yt_views'); say('s-iglikes', 'ig_likes'); say('k-views', 'yt_views'); say('k-subs', 'yt_subs'); say('k-hours', 'yt_hours'); say('k-ig', 'ig_followers');
+say('f-imp', 'impressions'); say('f-ctr', 'ctr_pct', '%'); say('f-pct', 'watched_pct', '%');
+const day = (t) => d3.utcFormat('%-d %b')(new Date(t + 'T00:00:00Z'));
+dash.draw('s-date', (el) => { const s = S(); el.textContent = s && s.checked_on ? d3.utcFormat('%-d %B %Y')(new Date(s.checked_on + 'T00:00:00Z')) : '—'; });
+dash.onData(() => {
+  const s = S();
+  const c = !s || s.impressions === null || s.ctr_pct === null ? '' : s.impressions < 1000 ? 'few' : s.ctr_pct < 2 ? 'low' : 'ok';
+  document.querySelectorAll('.dt .fx').forEach((p) => { p.hidden = p.dataset.case !== c; });
+});
+const failed = (el, d) => { if (d.status === 'ok') return false; el.textContent = d.status === 'error' ? 'These numbers could not load.' : '—'; return true; };
+dash.draw('rows', (tb) => {
+  const d = dash.data('latest');
+  if (d.status !== 'ok') { tb.replaceChildren(); return; }
+  tb.replaceChildren(...d.data.map((r) => {
+    const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(r.post_id);
+    const add = (t) => { const td = document.createElement('td'); td.textContent = t; tr.append(td); return td; };
+    add(r.format);
+    const td = add('');
+    if (/^https:\/\//.test(r.url)) { const a = document.createElement('a'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.post; td.append(a); } else td.textContent = r.post;
+    [['views',''],['avg_pct_watched','%'],['stayed_pct','%'],['impressions',''],['ctr_pct','%'],['likes',''],['comments',''],['shares',''],['saves','']].forEach(([k, u]) => add(r[k] === null ? '–' : fmt(r[k]) + u));
+    return tr;
+  }));
+});
+const bar = (label, value, pct, color) => {
+  const w = document.createElement('div'), l = document.createElement('div'), a = document.createElement('span'), b = document.createElement('b'), t = document.createElement('div'), f = document.createElement('div');
+  l.className = 'bl'; t.className = 'tr'; f.className = 'fi'; a.textContent = label; b.textContent = value;
+  f.style.width = Math.min(100, pct) + '%'; f.style.background = color; l.append(a, b); t.append(f); w.append(l, t); return w;
+};
+const traffic = (name, format, i) => dash.draw(name, (el) => {
+  const d = dash.data('traffic_latest'); if (failed(el, d)) return;
+  el.replaceChildren(...d.data.filter((r) => r.format === format).map((r) => bar(r.traffic_source, r.share_pct + '%', r.share_pct, dash.colors[i])));
+});
+traffic('t-long', 'Long video', 0); traffic('t-short', 'Short', 1);
+const GOAL_SUBS = 500, GOAL_HOURS = 3000;
+dash.draw('goals', (el) => {
+  const s = S(); if (!s) { el.textContent = '—'; return; }
+  el.replaceChildren(bar('Subscribers', fmt(s.yt_subs ?? 0) + ' of ' + fmt(GOAL_SUBS), 100 * (s.yt_subs ?? 0) / GOAL_SUBS, dash.colors[0]),
+    bar('Long-video watch hours in a year', fmt(s.long_hours ?? 0) + ' of ' + fmt(GOAL_HOURS), 100 * (s.long_hours ?? 0) / GOAL_HOURS, dash.colors[0]));
+});
+dash.draw('growth', (el) => {
+  const d = dash.data('posts'); if (failed(el, d)) return;
+  const rows = d.data.filter((r) => n(r.views) !== null).map((r) => ({...r, v: +r.views, t: new Date(r.checked_on + 'T00:00:00Z')}));
+  el.replaceChildren(); if (!rows.length) { el.textContent = 'No views recorded yet.'; return; }
+  const ids = [...new Set(rows.map((r) => r.post_id))], label = (r) => { const v = /^v0*(\d+)/.exec(r.post_id); return (v ? 'V' + v[1] + ' ' : '') + (r.format === 'Long video' ? 'long' : r.format); };
+  const W = Math.max(240, el.clientWidth), H = 230, m = {t: 14, r: 104, b: 26, l: 34};
+  const days = [...new Set(rows.map((r) => r.checked_on))].sort();
+  const x = d3.scalePoint(days, [m.l + 14, W - m.r]), y = d3.scaleLinear([0, d3.max(rows, (r) => r.v) || 1], [H - m.b, m.t]).nice(4);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Line chart of views for each video at each check');
+  y.ticks(4).forEach((k) => { svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(k)).attr('y2', y(k)).style('stroke', 'var(--cds-chart-grid)'); svg.append('text').attr('x', m.l - 6).attr('y', y(k) + 4).attr('text-anchor', 'end').text(fmt(k)); });
+  const step = Math.ceil(days.length / Math.max(2, Math.floor((W - m.l - m.r) / 60)));
+  days.forEach((k, i) => { if ((days.length - 1 - i) % step === 0) svg.append('text').attr('x', x(k)).attr('y', H - 6).attr('text-anchor', 'middle').text(day(k)); });
+  let ends = [];
+  ids.forEach((id, i) => {
+    const p = rows.filter((r) => r.post_id === id).sort((a, b) => a.t - b.t), c = dash.colors[i % dash.colors.length];
+    svg.append('path').attr('d', d3.line((r) => x(r.checked_on), (r) => y(r.v))(p)).style('fill', 'none').style('stroke', c).style('stroke-width', 2);
+    svg.selectAll(null).data(p).join('circle').attr('cx', (r) => x(r.checked_on)).attr('cy', (r) => y(r.v)).attr('r', 4).style('fill', c);
+    const z = p[p.length - 1]; if (z.checked_on === days[days.length - 1]) ends.push({y: y(z.v), t: label(z) + ', ' + fmt(z.v)});
+  });
+  ends.sort((a, b) => a.y - b.y).forEach((e, i) => { if (i && e.y - ends[i - 1].y < 15) e.y = ends[i - 1].y + 15; svg.append('text').attr('x', W - m.r + 9).attr('y', e.y + 4).text(e.t); });
+  const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+  svg.on('pointermove pointerdown', (ev) => {
+    const px = d3.pointer(ev)[0], k = days.reduce((a, b) => (Math.abs(x(b) - px) < Math.abs(x(a) - px) ? b : a));
+    tip.style('display', 'block').selectAll('div').data([day(k), ...rows.filter((r) => r.checked_on === k).map((r) => label(r) + ': ' + fmt(r.v) + ' views')]).join('div').text((t) => t);
+    tip.style('left', Math.max(0, Math.min(W - tip.node().offsetWidth, x(k) + 10)) + 'px');
+  }).on('pointerleave', () => tip.style('display', 'none'));
+});
+</script>

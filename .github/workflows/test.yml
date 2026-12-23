@@ -1,5 +1,5 @@
-name: Test
-on: [push]
+name: Test and publish
+on: [push, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -12,3 +12,21 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt pytest==9.2.0
       - run: pytest -q
+      - run: python build_site.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  publish:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency: pages
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

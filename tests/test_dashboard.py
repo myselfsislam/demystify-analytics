@@ -52,3 +52,12 @@ def test_page_survives_empty_history(monkeypatch):
     first = m.read("posts")[:1]
     monkeypatch.setattr(m, "read", lambda name: first if name == "posts" else [])
     dash_app.layout()
+
+
+def test_static_page_matches_the_app():
+    import build_site
+    page = build_site.page()
+    for r in m.latest(m.read("posts")):
+        assert r["url"] in page and m.fmt(r["views"]) in page
+    assert page.count("<option") == len(dash_app.METRICS) + 3
+    assert build_site.render(dash_app.html.P("<script>")) == "<p>&lt;script&gt;</p>"

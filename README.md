@@ -21,6 +21,8 @@ charts, and every push to `main` tests and publishes it. The owner approved maki
 | File | What it is |
 |---|---|
 | `app.py`, `metrics.py`, `dots.py`, `assets/` | The Dash app, its calculations, the dot picture and its look. Fonts: Anton and Fredoka, SIL Open Font License |
+| `assets/tabs.js` | The tabs. Each fills the window, so the page itself never scrolls. A link such as `#posts` opens that tab |
+| `insights.py` | Works out the findings: what to fix first, how sure we are, breakouts, and what can't be told yet. The channel's working lines (2%, 28%, 50%) are at the top |
 | `posts.csv`, `channel.csv`, `traffic.csv` | The numbers, one set per check |
 | `build_site.py` | Makes the static page for GitHub Pages |
 | `add_check.py` | Saves a new check and refuses bad data |

@@ -15,7 +15,7 @@ import app
 
 OUT = Path(__file__).resolve().parent / "site"
 NAMES = {"className": "class", "htmlFor": "for", "tabIndex": "tabindex"}
-VERSION = hashlib.sha256((Path(__file__).resolve().parent / "assets" / "style.css").read_bytes()).hexdigest()[:8]  # new styles never mix with a cached copy
+VERSION = hashlib.sha256(b"".join((Path(__file__).resolve().parent / "assets" / f).read_bytes() for f in ("style.css", "tabs.js"))).hexdigest()[:8]  # new styles never mix with a cached copy
 PLATFORMS = ("All", "YouTube", "Instagram")
 
 
@@ -30,7 +30,7 @@ def render(node):
         attrs = "".join(f' {NAMES.get(k, k)}="{escape(str(v).removeprefix("/") if k == "src" else str(v))}"' for k, v in node.to_plotly_json()["props"].items() if k != "children" and v is not None)
         return f"<{type(node).__name__.lower()}{attrs}>"
     if isinstance(node, dcc.Graph):
-        return f'<div id="{node.id}" style="height:380px"></div>'
+        return f'<div id="{node.id}" class="{node.className}"></div>'
     if isinstance(node, dcc.Dropdown):
         options = [o if isinstance(o, dict) else {"label": o, "value": o} for o in node.options]
         return f'<select id="{node.id}">' + "".join(
@@ -46,18 +46,20 @@ def render(node):
 SCRIPT = """
 const charts = JSON.parse(document.getElementById('charts').textContent);
 const pick = (id) => document.getElementById(id).value;
-const draw = () => { const f = charts[pick('metric') + '|' + pick('platform')]; Plotly.react('history', f.data, f.layout, {displayModeBar: false, responsive: true}); };
-['metric', 'platform'].forEach((id) => document.getElementById(id).addEventListener('change', draw));
+const draw = () => { const f = charts[['metric', 'platform', 'axis'].map(pick).join('|')]; Plotly.react('history', f.data, f.layout, {displayModeBar: false, responsive: true}); };
+['metric', 'platform', 'axis'].forEach((id) => document.getElementById(id).addEventListener('change', draw));
 draw();
+const stale = document.getElementById('stale'), old = Math.floor((Date.now() - Date.parse(stale.dataset.checked)) / 864e5);
+stale.textContent = old > 2 ? `These numbers are ${old} days old.` : '';
 """
 
 
 def page():
-    charts = {f"{k}|{p}": json.loads(app.history(k, p).to_json()) for k in app.METRICS for p in PLATFORMS}
+    charts = {f"{k}|{p}|{a}": json.loads(app.history(k, p, a).to_json()) for k in app.METRICS for p in PLATFORMS for a in app.AXES}
     data = json.dumps(charts, separators=(",", ":")).replace("<", "\\u003c")
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<meta name="robots" content="noindex"><title>{escape(app.app.title)}</title><link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="assets/style.css?v={VERSION}"></head><body>'
-            f'{render(app.layout())}<script id="charts" type="application/json">{data}</script><script src="plotly.min.js"></script><script>{SCRIPT}</script></body></html>')
+            f'{render(app.layout())}<script id="charts" type="application/json">{data}</script><script src="assets/tabs.js?v={VERSION}"></script><script src="plotly.min.js"></script><script>{SCRIPT}</script></body></html>')
 
 
 if __name__ == "__main__":

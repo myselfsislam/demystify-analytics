@@ -53,18 +53,6 @@ def newest_traffic(traffic, fmt_name):
     return [r for r in rows if (r["checked_on"], r["post_id"]) == key]
 
 
-def advice(video):
-    """What to fix first on the newest long video. YouTube: half of channels and videos have a 2% to 10% click rate."""
-    if not video or video["impressions"] is None or video["ctr_pct"] is None:
-        return "YouTube hasn't shown enough data yet."
-    if video["impressions"] < 1000:
-        return "It has been shown fewer than 1,000 times, so it's too early to judge."
-    if video["ctr_pct"] < 2:
-        return ("Few people are clicking, so work on the title and thumbnail first. YouTube says about half of all channels and "
-                "videos get between 2% and 10%, and new videos vary more, so check again after 7 days.")
-    return "Clicks are at or above 2%, so look at the opening and how long people stay."
-
-
 def clicks(video):
     """Estimated clicks on the video when YouTube showed it. Studio rounds both numbers, so this is approximate."""
     if not video or video["impressions"] is None or video["ctr_pct"] is None:
@@ -85,3 +73,9 @@ def change(posts, platform, key):
 
 def clock(seconds):
     return "–" if seconds is None else f"{int(seconds) // 60}:{int(seconds) % 60:02d}"
+
+
+def stale(checked, today):
+    """A warning when nobody has checked for more than two days, or None."""
+    days = (today - date.fromisoformat(checked)).days
+    return f"These numbers are {days} days old." if days > 2 else None

@@ -152,3 +152,8 @@ def test_every_tab_has_its_panel():
     links, panels = re.findall(r'href="#([\w-]+)"', page), re.findall(r'id="tab-([\w-]+)"', page)
     assert links == panels and len(links) == len(set(links)) == 6 and page.count('class="panel on"') == 1
     assert "assets/tabs.js" in page
+
+
+def test_read_time_is_the_latest_of_that_day():
+    rows = [{"checked_on": d, "source": s} for d, s in (("2026-01-01", "read 23:00 GMT"), ("2026-01-02", "Studio, read 09:05 GMT; x"), ("2026-01-02", "read 12:17 GMT"), ("2026-01-02", None))]
+    assert m.read_time(rows, "2026-01-02") == "12:17" and m.read_time(rows, "2026-01-03") is None

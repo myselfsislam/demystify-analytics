@@ -148,6 +148,7 @@ def layout():
     youtube, longs = [r for r in now if r["platform"] == "YouTube"], [r for r in now if r["format"] == "Long video"]
     top = longs[0] if longs else None
     checked = max(r["checked_on"] for r in posts)
+    at = m.read_time(posts, checked)
     yt, ig = m.channel_now(channel, "YouTube"), m.channel_now(channel, "Instagram")
     table = html.Table([
         html.Thead(html.Tr([html.Th("Type"), html.Th("Post")] + [html.Th(name) for _, name, _ in COLUMNS])),
@@ -180,7 +181,7 @@ def layout():
     return html.Div([
         html.Header([html.Img(src=app.get_asset_url("logo.png"), alt="", width=44, height=44), html.P("Demystify This analytics", className="wordmark"),
                      html.Nav([html.A(name, href=f"#{slug(name)}") for name in tabs], className="tabs", **{"aria-label": "Sections"}),
-                     html.P([f"Updated {m.day(checked, year=True)}. ", html.B(m.stale(checked, date.today()), id="stale", **{"data-checked": checked})], className="updated")]),
+                     html.P([f"Updated {m.day(checked, year=True)}{f', {at} GMT' if at else ''}. ", html.B(m.stale(checked, date.today()), id="stale", **{"data-checked": checked})], className="updated")]),
         html.Main([html.Div(content, id=f"tab-{slug(name)}", className="panel on" if name == "Overview" else "panel") for name, content in tabs.items()])], className="page")
 
 

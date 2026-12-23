@@ -1,5 +1,6 @@
 """Reads the CSV files and works out what the dashboard shows. No Dash code here."""
 import csv
+import re
 from datetime import date
 from pathlib import Path
 
@@ -79,3 +80,9 @@ def stale(checked, today):
     """A warning when nobody has checked for more than two days, or None."""
     days = (today - date.fromisoformat(checked)).days
     return f"These numbers are {days} days old." if days > 2 else None
+
+
+def read_time(posts, checked):
+    """The latest time written in that day's sources, such as "read 14:41 GMT", or None."""
+    times = [t for r in posts if r["checked_on"] == checked for t in re.findall(r"read (\d\d:\d\d) GMT", r.get("source") or "")]
+    return max(times, default=None)

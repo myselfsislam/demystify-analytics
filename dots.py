@@ -26,7 +26,7 @@ def places(count, total):
     return chosen
 
 
-def field(shown, clicked, columns=60):
+def field(shown, clicked, columns=75):
     step = per_dot(shown)
     total = max(1, round(shown / step))
     lit = set(places(round(clicked / step), total))

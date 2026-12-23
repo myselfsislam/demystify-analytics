@@ -115,11 +115,11 @@ def layout():
                      total("YouTube subscribers", m.fmt(yt.get("followers")), "Total"),
                      total("YouTube watch hours", m.fmt(yt.get("watch_hours_28d")), "Last 28 days"),
                      total("Instagram followers", m.fmt(ig.get("followers")), "Total")], className="totals"),
-            html.Section([html.H2("Every post"), html.Div([post_card(r) for r in now], className="posts"),
+            html.Section(className="plain", children=[html.H2("Every post"), html.Div([post_card(r) for r in now], className="posts"),
                           html.Details([html.Summary("Show all numbers in a table"),
                                         html.Div(table, className="scroll", tabIndex=0, role="region", **{"aria-label": "Latest numbers for every post"}),
                                         html.P("A dash means the platform doesn't show that number, or it wasn't collected.", className="soft")])]),
-            html.Section([html.Div([html.H2("Change over time"),
+            html.Div([html.Section([html.Div([html.H2("Change over time"),
                                     html.Div([html.Div([html.Label("Number", htmlFor="metric"),
                                                         dcc.Dropdown(id="metric", options=[{"label": n, "value": k} for k, (n, _) in METRICS.items()], value="views", clearable=False)]),
                                               html.Div([html.Label("Platform", htmlFor="platform"),
@@ -129,8 +129,8 @@ def layout():
                           html.P("The 22 December check used public counts, which can lag.", className="soft")], className="sheet"),
             html.Section([html.H2("How viewers found them"),
                           html.Div([traffic("Newest long video", m.newest_traffic(sources, "Long video"), COLOURS[0]),
-                                    traffic("Newest Short", m.newest_traffic(sources, "Short"), COLOURS[1])], className="two"),
-                          html.P("Share of views. YouTube rounds these, so they may not reach 100%.", className="soft")], className="sheet"),
+                                    traffic("Newest Short", m.newest_traffic(sources, "Short"), COLOURS[1])], className="stack"),
+                          html.P("Share of views. YouTube rounds these, so they may not reach 100%.", className="soft")], className="sheet")], className="pair"),
             html.Section([html.H2("The road to income"),
                           html.Div([road("Subscribers", yt.get("followers"), 1), road("Long-video watch hours in a year", m.total(longs, "watch_hours"), 2)], className="two"),
                           html.P("Fan funding means memberships and Super Thanks, and also needs 3 uploads in 90 days. The ads gate is YouTube's rule from 1 February 2027. "
@@ -159,7 +159,7 @@ def history(metric, platform):
         days = sorted({x for t in fig.data for x in t.x})
         fig.update_xaxes(type="date", tickformat="%-d %b", showgrid=False, ticklabelstandoff=8, **({"tickvals": days} if len(days) <= 6 else {"nticks": 6}))
         fig.update_yaxes(rangemode="tozero", ticksuffix=unit, gridcolor="#e8e1d6", zeroline=False, nticks=5)
-    fig.update_layout(height=320, margin={"l": 48, "r": 16, "t": 12, "b": 36}, hovermode="x unified", showlegend=True, legend={"orientation": "h", "y": -0.2},
+    fig.update_layout(height=380, margin={"l": 48, "r": 16, "t": 12, "b": 36}, hovermode="x unified", showlegend=True, legend={"orientation": "h", "y": -0.2},
                       hoverlabel={"bgcolor": SHEET, "bordercolor": "#d5ccbf", "font": {"color": INK}}, paper_bgcolor=SHEET, plot_bgcolor=SHEET,
                       font={"family": "Fredoka, system-ui, sans-serif", "size": 14, "color": SOFT})
     return fig

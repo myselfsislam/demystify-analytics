@@ -5,6 +5,7 @@ import shutil
 from html import escape
 from pathlib import Path
 
+import dash
 from dash import dcc
 from dash.development.base_component import Component
 from plotly.offline import get_plotlyjs
@@ -23,6 +24,9 @@ def render(node):
         return "".join(map(render, node))
     if not isinstance(node, Component):
         return escape(str(node))
+    if isinstance(node, (dash.html.Img, dash.html.Br)):
+        attrs = "".join(f' {NAMES.get(k, k)}="{escape(str(v).removeprefix("/") if k == "src" else str(v))}"' for k, v in node.to_plotly_json()["props"].items() if k != "children" and v is not None)
+        return f"<{type(node).__name__.lower()}{attrs}>"
     if isinstance(node, dcc.Graph):
         return f'<div id="{node.id}" style="height:320px"></div>'
     if isinstance(node, dcc.Dropdown):
@@ -50,7 +54,7 @@ def page():
     charts = {f"{k}|{p}": json.loads(app.history(k, p).to_json()) for k in app.METRICS for p in PLATFORMS}
     data = json.dumps(charts, separators=(",", ":")).replace("<", "\\u003c")
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<meta name="robots" content="noindex"><title>{escape(app.app.title)}</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head><body>'
+            f'<meta name="robots" content="noindex"><title>{escape(app.app.title)}</title><link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="assets/style.css"></head><body>'
             f'{render(app.layout())}<script id="charts" type="application/json">{data}</script><script src="plotly.min.js"></script><script>{SCRIPT}</script></body></html>')
 
 
@@ -59,5 +63,5 @@ if __name__ == "__main__":
     OUT.mkdir()
     (OUT / "index.html").write_text(page(), encoding="utf-8")
     (OUT / "plotly.min.js").write_text(get_plotlyjs(), encoding="utf-8")
-    shutil.copy(Path(__file__).resolve().parent / "assets" / "style.css", OUT)
+    shutil.copytree(Path(__file__).resolve().parent / "assets", OUT / "assets", ignore=shutil.ignore_patterns(".*"))
     print("built", OUT)

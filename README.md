@@ -20,7 +20,7 @@ charts, and every push to `main` tests and publishes it. The owner approved maki
 
 | File | What it is |
 |---|---|
-| `app.py`, `metrics.py`, `assets/` | The Dash app, its calculations and its look |
+| `app.py`, `metrics.py`, `dots.py`, `assets/` | The Dash app, its calculations, the dot picture and its look. Fonts: Anton and Fredoka, SIL Open Font License |
 | `posts.csv`, `channel.csv`, `traffic.csv` | The numbers, one set per check |
 | `build_site.py` | Makes the static page for GitHub Pages |
 | `add_check.py` | Saves a new check and refuses bad data |
@@ -41,11 +41,12 @@ instructions. If Chrome is disconnected or signed out, stop, save nothing and te
    subscribers, 28-day views and hours, and the newest Short's average percentage viewed.
 3. For each Instagram post press **View insights** and read views, average watched, likes, comments, saves and shares. Followers are on the profile.
 4. Write the numbers to `build/numbers.json` and run `python3 add_check.py build/numbers.json`. Leave unknown or "--" numbers out, never 0.
-   Write 1.5k as 1500. It refuses bad data and keeps older dates.
+   For a new post, also save its thumbnail or a clear frame as `assets/posts/<post_id>.jpg`, about 960 px wide for long videos and 360 for vertical
+   ones. Without it the page shows a plain card. Write 1.5k as 1500. It refuses bad data and keeps older dates.
 5. Upload `posts.csv`, `channel.csv` and `traffic.csv` with `upload_asset`, run `python3 add_check.py --docs <posts url> <channel url> <traffic url>`,
    then write each `build/<name>-update.json` to `datasets/<name>` with op `update` and the document's current version (`db_get`).
 6. Open the dashboard, check that its totals match the files, and close the tab.
-7. Run `.venv/bin/python -m pytest -q`. If it passes, commit only the three CSV files ("Check YYYY-MM-DD") and `git push`. This repository is
+7. Run `.venv/bin/python -m pytest -q`. If it passes, commit only the three CSV files and any new post image ("Check YYYY-MM-DD") and `git push`. This repository is
    public: never commit emails, keys or anything beyond channel numbers. Check that the "Test and publish" run passes and that the live
    page shows the new date.
 8. On each video's day 7 and day 30, also add its row to `../scoreboard.csv`.

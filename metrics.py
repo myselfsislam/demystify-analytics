@@ -20,7 +20,7 @@ def fmt(value, unit=""):
 
 def day(iso, year=False):
     d = date.fromisoformat(iso)
-    return f"{d.day} {d:%B %Y}" if year else f"{d.day} {d:%b}"
+    return f"{d.day} {d:%B %Y}" if year else f"{d.day}\u00a0{d:%b}"
 
 
 def label(row):
@@ -63,3 +63,25 @@ def advice(video):
         return ("Few people are clicking, so work on the title and thumbnail first. YouTube says about half of all channels and "
                 "videos get between 2% and 10%, and new videos vary more, so check again after 7 days.")
     return "Clicks are at or above 2%, so look at the opening and how long people stay."
+
+
+def clicks(video):
+    """Estimated clicks on the video when YouTube showed it. Studio rounds both numbers, so this is approximate."""
+    if not video or video["impressions"] is None or video["ctr_pct"] is None:
+        return None
+    return round(video["impressions"] * video["ctr_pct"] / 100)
+
+
+def change(posts, platform, key):
+    """How much the total moved since the check before, counting only posts with a number at both checks."""
+    days = sorted({r["checked_on"] for r in posts})
+    if len(days) < 2:
+        return None, None
+    at = lambda d: {r["post_id"]: r[key] for r in posts if r["checked_on"] == d and r["platform"] == platform and r[key] is not None}
+    before, now = at(days[-2]), at(days[-1])
+    both = before.keys() & now.keys()
+    return (sum(now[p] - before[p] for p in both), days[-2]) if both else (None, None)
+
+
+def clock(seconds):
+    return "–" if seconds is None else f"{int(seconds) // 60}:{int(seconds) % 60:02d}"

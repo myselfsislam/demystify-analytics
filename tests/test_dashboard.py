@@ -1,10 +1,12 @@
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import app as dash_app
+import dots
 import metrics as m
 
 VIDEO = {"impressions": 1500, "ctr_pct": 1.2}
@@ -52,6 +54,21 @@ def test_page_survives_empty_history(monkeypatch):
     first = m.read("posts")[:1]
     monkeypatch.setattr(m, "read", lambda name: first if name == "posts" else [])
     dash_app.layout()
+
+
+@pytest.mark.parametrize("shown", [1, 1500, 2000, 2001, 48_000, 3_200_000])
+def test_dot_field_is_honest(shown):
+    step = dots.per_dot(shown)
+    total, clicked = round(shown / step) or 1, round(shown * 0.012 / step)
+    assert total <= 2000 and len(set(dots.places(clicked, total))) == clicked
+    image = unquote(dots.field(shown, shown * 0.012))
+    assert image.count("<circle") == clicked and image.count("h0") == total - clicked
+
+
+def test_change_counts_only_posts_seen_twice():
+    row = lambda d, p, v: {"checked_on": d, "post_id": p, "platform": "YouTube", "views": v}
+    assert m.change([row("2026-01-01", "a", 5), row("2026-01-02", "a", 9), row("2026-01-02", "b", 50)], "YouTube", "views") == (4, "2026-01-01")
+    assert m.change([row("2026-01-01", "a", 5)], "YouTube", "views") == (None, None)
 
 
 def test_static_page_matches_the_app():

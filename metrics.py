@@ -14,6 +14,16 @@ def read(name, folder=HERE):
         return [{k: (float(v) if v else None) if k in NUMBERS else v for k, v in row.items()} for row in csv.DictReader(f)]
 
 
+WORDS = {"ctr_pct": "click rate", "avg_pct_watched": "percentage watched", "avg_watch_s": "time watched", "stayed_pct": "stayed to watch", "watch_hours": "watch hours",
+         "impressions": "times shown"}
+
+
+def plain(source):
+    """A source note without column names or computer dates."""
+    source = re.sub("|".join(WORDS), lambda x: WORDS[x.group()], source)
+    return re.sub(r"\d{4}-\d\d-\d\d", lambda x: day(x.group()), source)
+
+
 def fmt(value, unit=""):
     """An unknown number is a dash, never zero."""
     return "–" if value is None else f"{value:,.1f}".removesuffix(".0") + unit

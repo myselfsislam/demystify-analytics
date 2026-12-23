@@ -176,7 +176,8 @@ def layout():
                                 html.P("Fan funding means memberships and Super Thanks, and also needs 3 uploads in 90 days. The ads gate is YouTube's rule from 1 February 2027. "
                                        "Shorts views offer another way through both gates.", className="soft")], className="sheet"),
         "All numbers": html.Section([html.H2("All numbers"), html.Div(table, className="scroll", tabIndex=0, role="region", **{"aria-label": "Latest numbers for every post"}),
-                                     html.P("A dash means the platform doesn't show that number, or it wasn't collected.", className="soft")], className="plain")}
+                                     html.P("A dash means the platform doesn't show that number, or it wasn't collected.", className="soft"),
+                                     html.H3("Where the numbers come from"), html.Ul([html.Li(f"{m.label(r)}: {m.plain(r['source'])}") for r in now], className="soft sources")], className="plain")}
     slug = lambda name: name.lower().replace(" ", "-")
     return html.Div([
         html.Header([html.Img(src=app.get_asset_url("logo.png"), alt="", width=44, height=44), html.P("Demystify This analytics", className="wordmark"),

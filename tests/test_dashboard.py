@@ -157,3 +157,7 @@ def test_every_tab_has_its_panel():
 def test_read_time_is_the_latest_of_that_day():
     rows = [{"checked_on": d, "source": s} for d, s in (("2026-01-01", "read 23:00 GMT"), ("2026-01-02", "Studio, read 09:05 GMT; x"), ("2026-01-02", "read 12:17 GMT"), ("2026-01-02", None))]
     assert m.read_time(rows, "2026-01-02") == "12:17" and m.read_time(rows, "2026-01-03") is None
+
+
+def test_sources_are_in_plain_words():
+    assert m.plain("API; kept from 2026-12-23: impressions, ctr_pct, avg_watch_s") == "API; kept from 23\u00a0Dec: times shown, click rate, time watched"

@@ -75,6 +75,7 @@ main{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);min-height:0}
 .tag{font-size:14px;font-weight:500;padding:2px 10px;border-radius:5px;background:#e6ddd0}
 .tag.fix{background:var(--yellow)}.tag.good{background:#8ccbc3}
 .unknown li+li{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.page .plain h3{margin-top:18px}.page .post h3{margin-top:0}.page .sources{margin-top:6px}
 .pace{margin:0 0 18px}.pace .scroll{padding:0;margin-top:4px}.pace table{max-width:760px}
 .page .pace td:nth-child(2),.page .pace th:nth-child(2){text-align:right}
 .updated b{color:var(--ink)}

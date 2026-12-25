@@ -5,10 +5,12 @@ checked_on,post_id,format,traffic_source,share_pct
 2026-12-23,v01-yt-short,Short,Shorts feed,92
 2026-12-23,v01-yt-short,Short,Other YouTube features,5
 2026-12-23,v01-yt-short,Short,Other,2
-2026-12-25,v01-yt-long,Long video,Suggested videos,70
-2026-12-25,v01-yt-long,Long video,Browse features,13
-2026-12-25,v01-yt-long,Long video,Channel pages,10
-2026-12-25,v01-yt-long,Long video,Notifications,7
+2026-12-25,v01-yt-long,Long video,Suggested videos,55
+2026-12-25,v01-yt-long,Long video,Browse features,26
+2026-12-25,v01-yt-long,Long video,Channel pages,8
+2026-12-25,v01-yt-long,Long video,Notifications,5
+2026-12-25,v01-yt-long,Long video,Direct or unknown,3
+2026-12-25,v01-yt-long,Long video,External,3
 2026-12-25,v01-yt-short,Short,Shorts feed,92
 2026-12-25,v01-yt-short,Short,Other YouTube features,5
 2026-12-25,v01-yt-short,Short,Channel pages,3

@@ -54,7 +54,7 @@ It finds new public videos, keeps drafts off the page, and saves today's check b
    `curl -s -H 'Accept-Language: en' 'https://www.youtube.com/watch?v=<id>' | grep -oE '"likeCount":"[0-9]+' | head -1`
    The channel page `https://studio.youtube.com/channel/UCO21KvVS_6E_Fcyfggrgn9Q/analytics/tab-overview/period-default` gives total
    subscribers, 28-day views and hours, and the newest Short's average percentage viewed.
-3. For each Instagram post open its insights page directly (video 1: `https://www.instagram.com/insights/media/4057907978484656033/`; for a new post press **View insights** once and
+3. For each Instagram post open its insights page directly (video 1: `https://www.instagram.com/insights/media/4057907978484656033/`, video 2: `https://www.instagram.com/insights/media/4060027209065955514/`; for a new post press **View insights** once and
    add its address here). The Reel plays there, so leave at once. Read average watched, likes, comments, saves and shares there. If views show "--", take them from the profile's Reels tab, `https://www.instagram.com/demystifythis/reels/`, and say so in the source. Followers are on the profile.
    If Insights shows "--" for views, use the count on the Reel's cover in the profile's Reels tab (`https://www.instagram.com/demystifythis/reels/`, scroll down) and say so in the source.
 4. Write the numbers to `build/numbers.json` and run `python3 add_check.py build/numbers.json`. Leave unknown or "--" numbers out, never 0.

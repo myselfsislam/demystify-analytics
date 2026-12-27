@@ -26,3 +26,15 @@ checked_on,post_id,format,traffic_source,share_pct
 2026-12-26,v02-yt-long,Long video,Browse features,100
 2026-12-26,v02-yt-short,Short,Shorts feed,67
 2026-12-26,v02-yt-short,Short,YouTube search,33
+2026-12-27,v01-yt-long,Long video,Suggested videos,54
+2026-12-27,v01-yt-long,Long video,Browse features,28
+2026-12-27,v01-yt-long,Long video,Channel pages,8
+2026-12-27,v01-yt-long,Long video,Notifications,5
+2026-12-27,v01-yt-long,Long video,Direct or unknown,3
+2026-12-27,v01-yt-long,Long video,External,3
+2026-12-27,v01-yt-short,Short,Shorts feed,92
+2026-12-27,v01-yt-short,Short,Other YouTube features,5
+2026-12-27,v01-yt-short,Short,Channel pages,3
+2026-12-27,v02-yt-long,Long video,Browse features,100
+2026-12-27,v02-yt-short,Short,Shorts feed,67
+2026-12-27,v02-yt-short,Short,YouTube search,33
